@@ -1,0 +1,134 @@
+{
+  "type": "projectsSample",
+  "profiles": [
+    {
+      "id": "ap_pm_sample_director",
+      "name": "Delivery director (sample)",
+      "description": "Sample: reads every project, task and points total, and approves any task.",
+      "grants": {
+        "projects": {
+          "project": { "actions": ["read", "create", "update"], "scope": "all" },
+          "task": {
+            "actions": ["read", "create", "update", "approve", "delete"],
+            "scope": "all",
+            "fieldAccess": { "qaEstimatedHours": "edit", "qaActualHours": "edit", "qaApprovedHours": "edit", "qaPointValue": "read" }
+          },
+          "points": { "actions": ["read"], "scope": "all" },
+          "credential": { "actions": ["read"], "scope": "all" },
+          "incentive": { "actions": ["read"], "scope": "all" }
+        }
+      }
+    },
+    {
+      "id": "ap_pm_sample_manager",
+      "name": "Project manager (sample)",
+      "description": "Sample: runs projects and tasks for everyone in their reporting line.",
+      "grants": {
+        "projects": {
+          "project": { "actions": ["read", "create", "update"], "scope": "team" },
+          "task": {
+            "actions": ["read", "create", "update", "approve", "delete"],
+            "scope": "team",
+            "fieldAccess": { "qaEstimatedHours": "edit", "qaActualHours": "edit", "qaApprovedHours": "edit", "qaPointValue": "read" }
+          },
+          "points": { "actions": ["read"], "scope": "team" },
+          "credential": { "actions": ["read", "create", "update", "delete"], "scope": "team" },
+          "incentive": { "actions": ["read", "create", "update"], "scope": "team" }
+        }
+      }
+    },
+    {
+      "id": "ap_pm_sample_team_lead",
+      "name": "Team lead (sample)",
+      "description": "Sample: creates, updates and approves tasks for the people who report to them.",
+      "grants": {
+        "projects": {
+          "project": { "actions": ["read", "update"], "scope": "team" },
+          "task": { "actions": ["read", "create", "update", "approve"], "scope": "team" },
+          "points": { "actions": ["read"], "scope": "team" },
+          "credential": { "actions": ["read", "create"], "scope": "team" },
+          "incentive": { "actions": ["read"], "scope": "team" }
+        }
+      }
+    },
+    {
+      "id": "ap_pm_sample_developer",
+      "name": "Developer (sample)",
+      "description": "Sample: works on their own tasks and sees their own points.",
+      "grants": {
+        "projects": {
+          "project": { "actions": ["read"], "scope": "own" },
+          "task": { "actions": ["read", "update"], "scope": "own" },
+          "points": { "actions": ["read"], "scope": "own" },
+          "credential": { "actions": ["read"], "scope": "own" },
+          "incentive": { "actions": ["read"], "scope": "own" }
+        }
+      }
+    },
+    {
+      "id": "ap_pm_sample_qa",
+      "name": "QA (sample)",
+      "description": "Sample: tests their own QA tasks and records QA hours.",
+      "grants": {
+        "projects": {
+          "project": { "actions": ["read"], "scope": "own" },
+          "task": {
+            "actions": ["read", "create", "update"],
+            "scope": "own",
+            "fieldAccess": { "qaEstimatedHours": "edit", "qaActualHours": "edit", "qaApprovedHours": "read", "qaPointValue": "read" }
+          },
+          "points": { "actions": ["read"], "scope": "own" },
+          "credential": { "actions": ["read"], "scope": "own" },
+          "incentive": { "actions": ["read"], "scope": "own" }
+        }
+      }
+    }
+  ],
+  "users": [
+    { "id": "u_pm_ceo", "name": "Nasir Haque", "email": "nasir@twintrack.test", "title": "CEO", "department": "operations", "team": "leadership", "orgRoleId": "or_founder", "profileId": "ap_pm_sample_director" },
+    { "id": "u_pm_manager", "name": "Tahmina Sultana", "email": "tahmina@twintrack.test", "title": "Project Manager", "department": "engineering", "team": "delivery", "managerId": "u_pm_ceo", "orgRoleId": "or_engineering_lead", "profileId": "ap_pm_sample_manager" },
+    { "id": "u_pm_team_lead", "name": "Rafiq Hossain", "email": "rafiq@twintrack.test", "title": "Team Lead", "department": "engineering", "team": "delivery", "managerId": "u_pm_manager", "orgRoleId": "or_engineering", "profileId": "ap_pm_sample_team_lead" },
+    { "id": "u_pm_dev_1", "name": "Nadia Karim", "email": "nadia@twintrack.test", "title": "Developer", "department": "engineering", "team": "delivery", "managerId": "u_pm_team_lead", "orgRoleId": "or_engineering", "profileId": "ap_pm_sample_developer" },
+    { "id": "u_pm_dev_2", "name": "Sohel Rana", "email": "sohel@twintrack.test", "title": "Developer", "department": "engineering", "team": "delivery", "managerId": "u_pm_team_lead", "orgRoleId": "or_engineering", "profileId": "ap_pm_sample_developer" },
+    { "id": "u_pm_qa", "name": "Lima Akter", "email": "lima@twintrack.test", "title": "QA Engineer", "department": "engineering", "team": "delivery", "managerId": "u_pm_manager", "orgRoleId": "or_engineering", "profileId": "ap_pm_sample_qa" },
+    { "id": "u_pm_tester", "name": "Fahim Reza", "email": "fahim@twintrack.test", "title": "Tester", "department": "engineering", "team": "delivery", "managerId": "u_pm_manager", "orgRoleId": "or_engineering", "profileId": "ap_pm_sample_qa" }
+  ],
+  "clients": [
+    { "id": "cl_sample_northwind", "name": "Northwind Retail (sample)", "initials": "NWRS", "contactEmail": "ops@northwind.example" },
+    { "id": "cl_sample_bluewave", "name": "Bluewave Health (sample)", "initials": "BWHS", "contactEmail": "it@bluewave.example" }
+  ],
+  "projects": [
+    {
+      "id": "pj_sample_storefront",
+      "name": "Northwind storefront",
+      "description": "Sample project: the online shop rebuild.",
+      "clientId": "cl_sample_northwind",
+      "leadId": "u_pm_manager",
+      "memberIds": ["u_pm_team_lead", "u_pm_dev_1", "u_pm_dev_2", "u_pm_qa", "u_pm_tester"],
+      "totalAllocatedHours": 120,
+      "deadline": "2027-02-28"
+    },
+    {
+      "id": "pj_sample_patient_portal",
+      "name": "Bluewave patient portal",
+      "description": "Sample project: appointment booking for patients.",
+      "clientId": "cl_sample_bluewave",
+      "leadId": "u_pm_team_lead",
+      "memberIds": ["u_pm_dev_1", "u_pm_dev_2", "u_pm_qa"],
+      "totalAllocatedHours": 80,
+      "deadline": "2027-03-31"
+    }
+  ],
+  "tasks": [
+    { "id": "tk_sample_01", "taskNumber": 9001, "projectId": "pj_sample_storefront", "title": "Product listing page", "assignedDevId": "u_pm_dev_1", "tlId": "u_pm_team_lead", "status": "done", "estimatedHours": 8, "actualHours": 7, "approvedHours": 7, "startedAt": "2026-11-02T09:00:00Z", "completedAt": "2026-11-04T16:00:00Z", "approvedBy": "u_pm_team_lead", "approvedAt": "2026-11-05T10:00:00Z", "dueDate": "2026-11-06" },
+    { "id": "tk_sample_02", "taskNumber": 9002, "projectId": "pj_sample_storefront", "title": "Shopping cart", "assignedDevId": "u_pm_dev_1", "tlId": "u_pm_team_lead", "status": "in_progress", "estimatedHours": 12, "startedAt": "2026-11-24T09:00:00Z", "accumulatedSeconds": 14400, "paused": true, "dueDate": "2026-12-05" },
+    { "id": "tk_sample_03", "taskNumber": 9003, "projectId": "pj_sample_storefront", "title": "Checkout payment form", "assignedDevId": "u_pm_dev_2", "tlId": "u_pm_team_lead", "status": "todo", "estimatedHours": 10, "dueDate": "2026-12-12" },
+    { "id": "tk_sample_04", "taskNumber": 9004, "projectId": "pj_sample_storefront", "title": "Order confirmation email", "assignedDevId": "u_pm_dev_2", "tlId": "u_pm_team_lead", "status": "pending_approval", "estimatedHours": 4, "actualHours": 5, "startedAt": "2026-11-20T09:00:00Z", "completedAt": "2026-11-21T15:00:00Z", "accumulatedSeconds": 18000, "dueDate": "2026-11-22" },
+    { "id": "tk_sample_05", "taskNumber": 9005, "projectId": "pj_sample_storefront", "title": "Search filters", "assignedDevId": "u_pm_dev_1", "tlId": "u_pm_team_lead", "status": "qa_todo", "estimatedHours": 6, "actualHours": 6, "startedAt": "2026-11-17T09:00:00Z", "completedAt": "2026-11-19T12:00:00Z", "accumulatedSeconds": 21600, "qaId": "u_pm_qa", "qaEstimatedHours": 2, "dueDate": "2026-11-28" },
+    { "id": "tk_sample_06", "taskNumber": 9006, "projectId": "pj_sample_storefront", "title": "Wishlist", "assignedDevId": "u_pm_dev_2", "tlId": "u_pm_team_lead", "status": "qa_in_progress", "estimatedHours": 5, "actualHours": 4, "startedAt": "2026-11-18T09:00:00Z", "completedAt": "2026-11-20T11:00:00Z", "accumulatedSeconds": 14400, "qaId": "u_pm_tester", "qaEstimatedHours": 1.5, "qaResumedAt": "2026-11-30T08:00:00Z", "dueDate": "2026-11-27" },
+    { "id": "tk_sample_07", "taskNumber": 9007, "projectId": "pj_sample_storefront", "title": "Legacy coupon importer", "assignedDevId": "u_pm_dev_2", "tlId": "u_pm_team_lead", "status": "cancelled", "estimatedHours": 3, "billable": false, "cancelledBy": "u_pm_manager", "cancelledAt": "2026-11-10T10:00:00Z" },
+    { "id": "tk_sample_08", "taskNumber": 9008, "projectId": "pj_sample_patient_portal", "title": "Appointment calendar", "assignedDevId": "u_pm_dev_1", "tlId": "u_pm_team_lead", "status": "todo", "estimatedHours": 16, "dueDate": "2026-12-19" },
+    { "id": "tk_sample_09", "taskNumber": 9009, "projectId": "pj_sample_patient_portal", "title": "Patient sign-up", "assignedDevId": "u_pm_dev_2", "tlId": "u_pm_team_lead", "status": "in_progress", "estimatedHours": 9, "startedAt": "2026-11-27T09:00:00Z", "resumedAt": "2026-11-30T09:00:00Z", "accumulatedSeconds": 7200, "dueDate": "2026-12-08" },
+    { "id": "tk_sample_10", "taskNumber": 9010, "projectId": "pj_sample_patient_portal", "title": "Reminder text messages", "assignedDevId": "u_pm_dev_1", "tlId": "u_pm_team_lead", "status": "reverted", "estimatedHours": 6, "actualHours": 5, "startedAt": "2026-11-12T09:00:00Z", "accumulatedSeconds": 18000, "revertCount": 1, "dueDate": "2026-11-18" }
+  ]
+}

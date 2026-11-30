@@ -19,7 +19,7 @@ Accounts is bookkeeping for the company's real money, so a bug here is a wrong b
 | API doc | `docs/api/accounts.md` |
 | Tests | `backend/tests/accounts-*.test.ts` |
 | Frontend | `../twintrack-accounts/` on `accounts.twintrack.localhost:3400` |
-| Build plan | `../account module/accounts-plan.md` (local workspace only; the day list and gates) |
+| Build plan | `../module-work/accounts/accounts-plan.md` (local workspace only; the day list and gates) |
 
 Read the plan's current day before starting a feature, and build in its order: everything depends on the ledger.
 
@@ -30,7 +30,7 @@ Read the plan's current day before starting a feature, and build in its order: e
 | Specification | https://claude.ai/artifact/VQ4YnLX9zT8XCzRxEnLuZa | The 40 pages and 38 record types: fields, states and workflows of each feature |
 | UI | https://claude.ai/artifact/JGXDRVqjsDkny6r2u5Z73N | Screen layouts for the `twintrack-accounts` frontend |
 
-Read them with the Artifact tool (`action: "read"`), never with WebFetch; they are private and need the owner's sign-in. Read only the section for the feature you are building. They describe what to build, not how: where they disagree with the rules below or the agreed decisions, the rules and decisions win, so say so rather than follow the artifact. The links are also kept in `../account module/artifacts`.
+Read them with the Artifact tool (`action: "read"`), never with WebFetch; they are private and need the owner's sign-in. Read only the section for the feature you are building. They describe what to build, not how: where they disagree with the rules below or the agreed decisions, the rules and decisions win, so say so rather than follow the artifact. The links are also kept in `../module-work/accounts/artifacts`.
 
 ## The rules that matter
 

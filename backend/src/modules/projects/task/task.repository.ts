@@ -6,7 +6,7 @@ import { CLOSED_TASK_STATUSES, Task, type TaskDoc, type TaskStatus } from '../mo
 import { TaskComment, type TaskCommentDoc } from '../models/taskComment.js';
 import { TaskCounter } from '../models/taskCounter.js';
 
-const TASK_COUNTER_ID = 'task';
+export const TASK_COUNTER_ID = 'task';
 
 export type NewTaskRecord = Pick<TaskDoc, '_id' | 'taskNumber' | 'projectId' | 'kind' | 'title' | 'description' | 'assignedDevId' | 'tlId' | 'estimatedHours' | 'dueDate' | 'billable' | 'pointValue' | 'referencedTaskIds'>;
 export type NewCommentRecord = Pick<TaskCommentDoc, '_id' | 'taskId' | 'authorId' | 'authorName' | 'body'>;
